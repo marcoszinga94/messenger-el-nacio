@@ -1,189 +1,120 @@
 # Messenger El Nacio
 
-[![Compilar clientes](https://github.com/marcoszinga94/messenger-el-nacio/actions/workflows/build-windows.yml/badge.svg)](https://github.com/marcoszinga94/messenger-el-nacio/actions/workflows/build-windows.yml)
+> Mensajería instantánea estilo MSN para una institución educativa, con servidor propio, clientes de escritorio y panel de administración.
 
-Cliente de mensajería instantánea estilo MSN para una institución educativa. Servidor propio, clientes de escritorio para Windows y Linux, y panel de administración web.
+[![Compilar clientes](https://github.com/marcoszinga94/mz-messenger-el-nacio/actions/workflows/build-windows.yml/badge.svg)](https://github.com/marcoszinga94/mz-messenger-el-nacio/actions/workflows/build-windows.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white)
 
 ![Captura del cliente](docs/screenshot.png)
 
-## Descargar el cliente
+## Características
 
-Los instaladores se publican en [Releases](https://github.com/marcoszinga94/messenger-el-nacio/releases/latest).
-
-### Windows
-
-1. Descargar `Messenger.El.Nacio-0.1.2-Windows-x64-Setup.exe`.
-2. Ejecutarlo. Si Windows muestra SmartScreen, elegir **Más información → Ejecutar de todas formas** (el instalador no tiene firma digital paga).
-3. Abrir el cliente y registrarse con el código de invitación del curso, o iniciar sesión si ya tenés cuenta.
-
-### Linux
-
-La misma aplicación se empaqueta en varios formatos. Elegí el archivo según tu distribución:
-
-| Formato | Distribuciones | Archivo |
-| --- | --- | --- |
-| `.AppImage` | Cualquier distro x86_64 | `Messenger.El.Nacio-0.1.2-Linux-AppImage-x86_64.AppImage` |
-| `.deb` | Ubuntu, Debian, Mint, Pop!_OS | `Messenger.El.Nacio-0.1.2-Linux-Ubuntu-Debian-amd64.deb` |
-| `.rpm` | Fedora, openSUSE, RHEL | `Messenger.El.Nacio-0.1.2-Linux-Fedora-openSUSE-x86_64.rpm` |
-| `.pkg.tar.zst` | Arch Linux y CachyOS | `Messenger.El.Nacio-0.1.2-Linux-Arch-CachyOS-x86_64.pkg.tar.zst` |
-| `.tar.gz` | Cualquier distro moderna | `Messenger.El.Nacio-0.1.2-Linux-Portable-x86_64.tar.gz` |
-
-```bash
-# AppImage: no se instala, se ejecuta directo
-chmod +x Messenger.El.Nacio-0.1.2-Linux-AppImage-x86_64.AppImage
-./Messenger.El.Nacio-0.1.2-Linux-AppImage-x86_64.AppImage
-
-# Ubuntu, Debian, Mint, Pop!_OS
-sudo apt install ./Messenger.El.Nacio-0.1.2-Linux-Ubuntu-Debian-amd64.deb
-
-# Fedora, openSUSE, RHEL
-sudo dnf install ./Messenger.El.Nacio-0.1.2-Linux-Fedora-openSUSE-x86_64.rpm
-
-# Arch Linux y CachyOS
-sudo pacman -U ./Messenger.El.Nacio-0.1.2-Linux-Arch-CachyOS-x86_64.pkg.tar.zst
-
-# Binario portable: descomprimir y ejecutar
-tar -xzf Messenger.El.Nacio-0.1.2-Linux-Portable-x86_64.tar.gz
-./messenger-el-nacio
-```
-
-El **AppImage** incluye WebKitGTK y GTK, así que es la opción más portable. Los paquetes `.deb`, `.rpm` y `.pkg.tar.zst` usan el WebKitGTK del sistema.
-
-Requisitos: arquitectura **x86_64** y glibc 2.35 o superior (Ubuntu 22.04+, Debian 12+, Fedora 36+, Arch/CachyOS actuales). En distros muy viejas con WebKitGTK 4.0 hay que actualizar el sistema o usar otra máquina. Para AppImage en Ubuntu 24.04 puede hacer falta `libfuse2`; si no, se puede ejecutar con `--appimage-extract-and-run`.
-
-Para los sonidos y zumbidos hace falta el plugin de GStreamer:
-
-| Distro | Paquete |
-| --- | --- |
-| Arch / CachyOS | `gst-plugins-good` |
-| Debian / Ubuntu | `gstreamer1.0-plugins-good` |
-| Fedora | `gstreamer1-plugins-good` |
-
-Sin ese plugin, el cliente desactiva el audio automáticamente para evitar que WebKitGTK se cierre.
-
-### Arch Linux / CachyOS
-
-El paquete nativo se puede instalar directo:
-
-```bash
-sudo pacman -U Messenger.El.Nacio-0.1.2-Linux-Arch-CachyOS-x86_64.pkg.tar.zst
-```
-
-O compilarlo desde el `PKGBUILD` del repositorio:
-
-```bash
-cd packaging/arch
-makepkg -si
-```
-
-## Funciones
-
-- Chat privado 1 a 1 en tiempo real.
-- Salas de curso creadas por el administrador y grupos creados por alumnos.
-- Lista de contactos con solicitudes, apodos y bloqueos.
-- Estados: en línea, ausente, ocupado e invisible, con mensaje personal.
-- Historial con retención configurable (30 días por defecto).
-- Mensajes offline: se entregan al volver a conectarse.
+- Chat privado 1 a 1 en tiempo real con Socket.IO y salas de curso o grupos de alumnos.
+- Lista de contactos con solicitudes, apodos, bloqueos y estados de presencia.
+- Historial local y en servidor con retención configurable.
+- Entrega de mensajes offline al reconectar.
 - Zumbidos con límite antiabuso, emoticones clásicos y sonidos.
-- Envío de archivos e imágenes (hasta 25 MB) y notas de voz.
-- Formato de texto (negrita, cursiva, subrayado y tachado) y fondos por conversación.
-- Juegos (dados compartidos, ta-te-tí y piedra, papel o tijera) y guiños animados.
-- Aviso automático de nuevas versiones, con enlace de descarga al release publicado.
-- Panel de administración: usuarios, invitaciones, salas, ajustes y auditoría.
-- Registro con código de invitación.
-- HTTPS automático con Caddy y despliegue en Windows.
-
-## Avisos de actualización
-
-El cliente compara su versión con la última release publicada y muestra un aviso con el enlace de descarga. Consulta primero `GET /api/version` del servidor (que cachea la API de GitHub) y, si el servidor todavía no tiene ese endpoint, consulta GitHub directamente. Se revisa al iniciar la aplicación y cada 6 horas; también se puede forzar desde **Ayuda → Buscar actualizaciones…**.
-
-El repositorio se puede cambiar con `UPDATE_REPO` en el servidor y `VITE_UPDATE_REPO` al compilar el cliente.
+- Envío de archivos e imágenes de hasta 25 MB, notas de voz, formato de texto y fondos por conversación.
+- Juegos (dados, ta-te-tí y piedra, papel o tijera) y guiños animados.
+- Aviso automático de nuevas versiones con enlace a la release.
+- Panel de administración de usuarios, invitaciones, salas, ajustes y auditoría; registro con código de invitación.
 
 ## Stack
 
-- **Servidor:** Node 24, Fastify 5, Socket.IO, SQLite (`node:sqlite`), JWT, scrypt.
-- **Cliente:** Tauri 2 + React 19 + Vite + TypeScript, Zustand, Dexie (historial local).
-- **Panel:** React + Vite servido por el mismo servidor en `/admin/`.
-- **Compartido:** tipos, esquemas Zod, protocolo de socket y emoticones en `packages/shared`.
+| Capa | Tecnología |
+| --- | --- |
+| Servidor | Node 24, Fastify 5, Socket.IO, SQLite (`node:sqlite`), JWT (`jose`) + `scrypt` |
+| Cliente de escritorio | Tauri 2 + React 19 + Vite + TypeScript |
+| Estado y almacenamiento local | Zustand + Dexie |
+| Panel de administración | React + Vite, servido por el servidor |
+| Código compartido | Tipos, esquemas Zod, protocolo de socket y emoticones |
 
-## Estructura
+## Estructura del proyecto
 
+```text
+.
+├── apps/
+│   ├── server/           # API REST, Socket.IO, panel estático y retención
+│   ├── admin/            # SPA del panel de administración
+│   └── desktop/          # Cliente Tauri + React
+├── packages/shared/      # Tipos, validaciones y protocolo común
+├── packaging/arch/       # PKGBUILD, .desktop e icono para Arch
+├── docs/                 # Guía de despliegue en Windows y captura
+├── .env.example
+├── pnpm-workspace.yaml
+└── package.json
 ```
-apps/
-  server/      API REST + Socket.IO + panel estático + trabajos de retención
-  admin/       SPA del panel de administración
-  desktop/     Cliente Tauri + React
-packages/
-  shared/      Tipos, validaciones y protocolo compartido
-deploy/        Scripts de ejemplo para Windows
-docs/          Documentación de despliegue
-```
 
-## Desarrollo
+## Puesta en marcha
 
-Requisitos: Node 24+, pnpm 11+.
+### Requisitos
+
+- Node.js 24+ y pnpm 11+.
+- Rust y las dependencias de Tauri solo para compilar el cliente de escritorio.
+- Plugins de GStreamer para sonidos y zumbidos en Linux.
+
+### Instalación
 
 ```bash
 pnpm install
-pnpm dev:server     # API en http://localhost:3000
-pnpm dev:admin      # Panel en http://localhost:5174
-pnpm dev:desktop    # Cliente en http://localhost:1420
+cp .env.example .env
+pnpm dev:server
 ```
 
-La primera vez que arranca el servidor se crea un administrador. Si no definís `ADMIN_PASSWORD`, la contraseña se guarda en `data/ADMIN-CREDENTIALS.txt`.
+En otras terminales:
 
-Variables principales (ver `.env.example`):
+```bash
+pnpm dev:admin      # panel en http://localhost:5174
+pnpm dev:desktop    # cliente en http://localhost:1420
+```
 
-| Variable | Descripción |
+En el primer arranque se crea el administrador inicial. Si no se define `ADMIN_PASSWORD`, la contraseña se guarda en `data/ADMIN-CREDENTIALS.txt`.
+
+### Variables de entorno
+
+| Variable | Uso | Obligatoria |
+| --- | --- | --- |
+| `PORT` | Puerto local del servidor | No |
+| `HOST` | Interfaz de escucha del servidor | No |
+| `DATA_DIR` | Carpeta de base SQLite, secreto y backups | No |
+| `PUBLIC_URL` | URL pública para enlaces de descarga | No |
+| `RELEASES_URL` | Página de releases del cliente | No |
+| `UPDATE_REPO` / `UPDATE_API_BASE` | Repositorio y API para avisar de versiones nuevas | No |
+| `CORS_ORIGINS` | Orígenes permitidos adicionales | No |
+| `ADMIN_USER` | Usuario del administrador inicial | No |
+| `ADMIN_PASSWORD` | Contraseña del administrador inicial | No |
+| `RETENTION_DAYS` | Días de retención del historial | No |
+
+## Scripts
+
+| Comando | Descripción |
 | --- | --- |
-| `PORT` | Puerto local del servidor (3000 por defecto). |
-| `DATA_DIR` | Carpeta de la base SQLite, secreto JWT y credenciales iniciales. |
-| `ADMIN_USER` / `ADMIN_PASSWORD` | Administrador inicial (solo si la base está vacía). |
-| `RETENTION_DAYS` | Retención inicial del historial. |
-| `PUBLIC_URL` | URL pública del servidor. |
-| `RELEASES_URL` | Página de descargas que se muestra en la portada. |
-| `CORS_ORIGINS` | Orígenes extra permitidos, separados por coma. |
+| `pnpm dev` | Servidor, panel y cliente en paralelo. |
+| `pnpm dev:server` | Solo el servidor. |
+| `pnpm dev:admin` | Solo el panel de administración. |
+| `pnpm dev:desktop` | Solo el cliente de escritorio. |
+| `pnpm build` | Compila servidor, panel y cliente. |
+| `pnpm start` | Ejecuta el servidor compilado. |
+| `pnpm test` | Pruebas del servidor. |
+| `pnpm typecheck` | Typecheck de todos los paquetes. |
 
-## Compilar el cliente
+## Despliegue
 
-El workflow de GitHub Actions compila el instalador de Windows en cada tag `v*` y lo publica como release:
+La guía completa está en `docs/DEPLOY-WINDOWS.md`. El resumen: compilar, copiar `apps/server/dist/index.js` y `apps/admin/dist`, ejecutar el servidor con `DATA_DIR` y `ADMIN_DIST`, poner Caddy delante para HTTPS y programar backups de la base SQLite.
 
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+Los instaladores se publican en [Releases](https://github.com/marcoszinga94/mz-messenger-el-nacio/releases/latest). El workflow compila el instalador de Windows en cada tag `v*`. En Arch Linux y derivados también se puede usar `packaging/arch`.
 
-Para compilar localmente hacen falta Rust y las dependencias de Tauri:
+## Estado del proyecto
 
-```bash
-pnpm --filter @nacio/desktop tauri build --bundles nsis
-```
-
-El instalador queda en `apps/desktop/src-tauri/target/release/bundle/nsis/`.
-
-## Servidor en producción
-
-La guía completa está en [docs/DEPLOY-WINDOWS.md](docs/DEPLOY-WINDOWS.md). Resumen:
-
-1. Instalar Node 24 en Windows.
-2. Copiar `apps/server/dist/index.js` y `apps/admin/dist` al servidor.
-3. Ejecutar el servidor como tarea programada o servicio, con `DATA_DIR` y `ADMIN_DIST`.
-4. Poner Caddy delante para HTTPS y redirigir el puerto 443 en el router.
-5. Programar backups de la base SQLite.
-
-## Seguridad y privacidad
-
-- Contraseñas con scrypt, tokens de acceso cortos y refresh rotativo.
-- TLS obligatorio en producción; el puerto interno no se expone.
-- Límite de 2.000 caracteres por mensaje y rate limiting en login, registro y sockets.
-- Los logs no guardan el contenido de los mensajes.
-- El historial se borra automáticamente según la retención configurada.
-- Pensado para menores: se recomienda avisar a alumnos y familias y contar con autorización institucional.
-
-## Estado
-
-Versión 0.1.2. Clientes de Windows (NSIS) y Linux (AppImage, deb, rpm y binario portable) compilados con Tauri.
+Versión 0.1.2. Clientes de Windows (NSIS) y Linux (AppImage, deb, rpm, paquete Arch y portable) compilados con Tauri.
 
 ## Licencia
 
-Proyecto educativo. Todos los derechos reservados por el autor hasta definir una licencia.
+Sin licencia definida. Proyecto educativo; todos los derechos reservados por el autor hasta definir una licencia.
+
+## Autor
+
+Marcos Zingaretti — https://github.com/marcoszinga94
